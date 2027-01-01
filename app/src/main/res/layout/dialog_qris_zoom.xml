@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout_lightbox_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#D6000000"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/layout_lightbox_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Crisp white QRIS frame sized dynamically to 70% of viewport -->
+        <FrameLayout
+            android:id="@+id/frame_qris_white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_qris_zoom_frame"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="false">
+
+            <ImageView
+                android:id="@+id/img_qris_zoomed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:contentDescription="QRIS Toserba Irfan Store Zoom" />
+        </FrameLayout>
+
+        <!-- Hint Pill Below Frame -->
+        <TextView
+            android:id="@+id/txt_lightbox_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_lightbox_hint_pill"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:textColor="#E0E0E0"
+            android:textSize="11sp"
+            android:text="Tap outside or press Space / Backspace to close" />
+
+    </LinearLayout>
+
+</RelativeLayout>

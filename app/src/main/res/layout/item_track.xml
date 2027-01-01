@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_track_item"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/track_item_height"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp">
+
+    <!-- 1 ImageView (placeholder icon, no nested FrameLayout, zero overdraw) -->
+    <com.edisound.player.ui.widget.RoundedArtworkView
+        android:id="@+id/img_track_art"
+        android:layout_width="@dimen/track_item_art_size"
+        android:layout_height="@dimen/track_item_art_size"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_track_artwork"
+        android:src="@drawable/ic_cover_placeholder" />
+
+    <!-- Right-aligned tabular duration (Visible in Turntable Air skin) -->
+    <TextView
+        android:id="@+id/txt_track_duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginLeft="8dp"
+        android:text="03:23"
+        android:textColor="@color/turntable_text_secondary"
+        android:textSize="11sp"
+        android:fontFamily="monospace"
+        android:visibility="gone" />
+
+    <!-- 1 TextView Judul (ellipsize=end, maxLines=1) -->
+    <TextView
+        android:id="@+id/txt_track_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@id/img_track_art"
+        android:layout_toLeftOf="@id/txt_track_duration"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="8dp"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/track_item_title_size"
+        android:textStyle="bold" />
+
+    <!-- 1 TextView Subtitle Artis/Durasi/Format (maxLines=1, ellipsize=end) -->
+    <TextView
+        android:id="@+id/txt_track_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@id/img_track_art"
+        android:layout_toLeftOf="@id/txt_track_duration"
+        android:layout_below="@id/txt_track_title"
+        android:layout_marginLeft="12dp"
+        android:layout_marginTop="2dp"
+        android:singleLine="true"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/track_item_sub_size" />
+
+</RelativeLayout>

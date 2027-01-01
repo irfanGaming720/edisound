@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_main_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main">
+
+    <!-- ViewStub 1: Default EdiSound Mode (Auxio Emerald / Retro Deck) -->
+    <ViewStub
+        android:id="@+id/stub_default_edisound"
+        android:inflatedId="@+id/container_default_edisound"
+        android:layout="@layout/layout_skin_default_edisound"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ViewStub 2: Turntable Air Skin (Air White / Slate Aesthetic) -->
+    <ViewStub
+        android:id="@+id/stub_turntable_air"
+        android:inflatedId="@+id/container_turntable_air"
+        android:layout="@layout/layout_skin_turntable_air"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ViewStub 3: Zune 3D Skin (Metro Dark / Glowing Cyan Panorama) -->
+    <ViewStub
+        android:id="@+id/stub_zune_3d"
+        android:inflatedId="@+id/container_zune_3d"
+        android:layout="@layout/layout_skin_zune_3d"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- ViewStub 4: First-Run Skin Selector Onboarding -->
+    <ViewStub
+        android:id="@+id/stub_skin_onboarding"
+        android:inflatedId="@+id/container_skin_onboarding"
+        android:layout="@layout/layout_skin_onboarding"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>

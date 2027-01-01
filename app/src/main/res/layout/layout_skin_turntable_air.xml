@@ -1,0 +1,2601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container_turntable_air"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FB"
+    android:visibility="gone">
+
+    <!-- ================= TOP SCANNING BANNER (Pushes UI down while scanning) ================= -->
+    <LinearLayout
+        android:id="@+id/layout_ta_scan_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFFFF"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="5dp">
+
+            <View
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginRight="7dp"
+                android:background="@drawable/bg_ta_emerald_dot" />
+
+            <TextView
+                android:id="@+id/txt_ta_scan_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="Scanning library..."
+                android:textColor="#0F172A"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_ta_scan_pct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:includeFontPadding="false"
+                android:text="0%"
+                android:textColor="#059669"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress_ta_scan"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bg_ta_progress_emerald" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#FFE2E8F0" />
+    </LinearLayout>
+
+    <!-- ================= TOP HEADER BAR (42dp, Hidden on Full Now Playing) ================= -->
+    <LinearLayout
+        android:id="@+id/bar_ta_top_header"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:background="#F8F9FB">
+
+        <!-- Left Title + Count/Status Pill -->
+        <LinearLayout
+            android:id="@+id/layout_ta_header_left"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txt_ta_header_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Music"
+                android:textColor="#0F172A"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_ta_header_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:background="@drawable/bg_ta_badge_pill"
+                android:paddingLeft="7dp"
+                android:paddingRight="7dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:text="0"
+                android:textColor="#334155"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- 4-Pill Navigation Capsule: List | Cards | Market | Settings -->
+        <LinearLayout
+            android:id="@+id/layout_ta_nav_capsule"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_ta_nav_capsule"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="2dp">
+
+            <TextView
+                android:id="@+id/btn_ta_tab_list"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingLeft="9dp"
+                android:paddingRight="9dp"
+                android:background="@drawable/bg_ta_nav_pill_active"
+                android:text="☰ List"
+                android:textColor="#0F172A"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_ta_tab_cards"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingLeft="9dp"
+                android:paddingRight="9dp"
+                android:text="⊞ Cards"
+                android:textColor="#64748B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_ta_tab_market"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingLeft="9dp"
+                android:paddingRight="9dp"
+                android:text="↗ Market"
+                android:textColor="#64748B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_ta_tab_settings"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingLeft="9dp"
+                android:paddingRight="9dp"
+                android:text="⚙ Settings"
+                android:textColor="#64748B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Circular Search Button -->
+        <ImageButton
+            android:id="@+id/btn_ta_search_toggle"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginLeft="6dp"
+            android:background="@drawable/bg_ta_circle_btn"
+            android:src="@drawable/ic_search"
+            android:tint="#0F172A"
+            android:scaleType="fitCenter"
+            android:padding="7dp" />
+    </LinearLayout>
+
+    <!-- Collapsible Search Bar Input -->
+    <LinearLayout
+        android:id="@+id/layout_ta_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:background="#F8F9FB"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/edit_ta_search"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_ta_search_input"
+            android:hint="Type to filter songs..."
+            android:textColorHint="#94A3B8"
+            android:textColor="#0F172A"
+            android:textSize="12sp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true" />
+
+        <ImageButton
+            android:id="@+id/btn_ta_search_clear"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginLeft="6dp"
+            android:background="@null"
+            android:src="@drawable/ic_close"
+            android:tint="#0F172A"
+            android:scaleType="fitCenter"
+            android:padding="4dp" />
+    </LinearLayout>
+
+    <!-- Subtle header divider -->
+    <View
+        android:id="@+id/view_ta_top_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
+    <!-- Main Content Pages -->
+    <ViewFlipper
+        android:id="@+id/flipper_ta_main"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ================= PAGE 0: LIST TAB (Image 3) ================= -->
+        <LinearLayout
+            android:id="@+id/ta_page_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#F8F9FB">
+
+            <ListView
+                android:id="@+id/list_ta_tracks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:clipToPadding="false"
+                android:divider="@null"
+                android:dividerHeight="3dp"
+                android:listSelector="@android:color/transparent" />
+        </LinearLayout>
+
+        <!-- ================= PAGE 1: CARDS TAB (Image 4) ================= -->
+        <ViewFlipper
+            android:id="@+id/flipper_ta_cards"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F8F9FB">
+
+            <!-- State A: 3-Card Carousel (Playlists & Hub) -->
+            <LinearLayout
+                android:id="@+id/ta_page_cards"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="6dp">
+
+                <!-- Sub-Header: Playlists & Hub | N COLLECTIONS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Playlists &amp; Hub"
+                            android:textColor="#0F172A"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Liked Music &amp; Curated Mixes"
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/txt_ta_cards_collections_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_ta_tab_inactive"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="2 COLLECTIONS"
+                        android:textColor="#334155"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Interactive Swipeable 3D-Scale Carousel Stage with Left & Right Chevron Buttons -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipChildren="false"
+                    android:clipToPadding="false">
+
+                    <com.edisound.player.skins.turntable.TaCardsCarouselView
+                        android:id="@+id/carousel_ta_cards"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipChildren="false"
+                        android:clipToPadding="false" />
+
+                    <!-- Left Navigation Chevron -->
+                    <TextView
+                        android:id="@+id/btn_ta_cards_carousel_prev"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center_vertical|left"
+                        android:background="@drawable/bg_ta_circle_btn"
+                        android:gravity="center"
+                        android:text="&lt;"
+                        android:textColor="#0F172A"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Right Navigation Chevron -->
+                    <TextView
+                        android:id="@+id/btn_ta_cards_carousel_next"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center_vertical|right"
+                        android:background="@drawable/bg_ta_circle_btn"
+                        android:gravity="center"
+                        android:text="&gt;"
+                        android:textColor="#0F172A"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <!-- Pagination Dots Strip -->
+                <LinearLayout
+                    android:id="@+id/layout_ta_cards_dots"
+                    android:layout_width="match_parent"
+                    android:layout_height="16dp"
+                    android:gravity="center"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <!-- State B: Opened Collection Detail View -->
+            <LinearLayout
+                android:id="@+id/ta_page_card_detail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:background="#F8F9FB">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        android:id="@+id/btn_ta_card_detail_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&lt; Back to Cards"
+                        android:textColor="#475569"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txt_ta_card_detail_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Liked Music"
+                                android:textColor="#0F172A"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_card_detail_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 Songs"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btn_ta_card_detail_play_all"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_ta_tab_active"
+                            android:gravity="center"
+                            android:paddingLeft="12dp"
+                            android:paddingRight="12dp"
+                            android:text="▶ Play All"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btn_ta_card_detail_delete"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:layout_marginLeft="6dp"
+                            android:background="@drawable/bg_ta_rose_pill"
+                            android:gravity="center"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:text="Delete"
+                            android:textColor="#BE123C"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E2E8F0" />
+
+                <ListView
+                    android:id="@+id/list_ta_card_detail_tracks"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:divider="@null"
+                    android:dividerHeight="3dp" />
+            </LinearLayout>
+        </ViewFlipper>
+
+        <!-- ================= PAGE 2: MARKET TAB (Images 5 & 6) ================= -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F8F9FB"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/ta_page_market"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <!-- Top Row: Market Category Capsule + Filter Pill -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="26dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_ta_nav_capsule"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="2dp">
+
+                        <TextView
+                            android:id="@+id/btn_ta_mkt_idx"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:paddingLeft="7dp"
+                            android:paddingRight="7dp"
+                            android:background="@drawable/bg_ta_nav_pill_active"
+                            android:text="IDX 50"
+                            android:textColor="#0F172A"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btn_ta_mkt_global"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:paddingLeft="7dp"
+                            android:paddingRight="7dp"
+                            android:text="Global 50"
+                            android:textColor="#64748B"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btn_ta_mkt_crypto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:paddingLeft="7dp"
+                            android:paddingRight="7dp"
+                            android:text="Crypto 10"
+                            android:textColor="#64748B"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btn_ta_mkt_forex"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:paddingLeft="7dp"
+                            android:paddingRight="7dp"
+                            android:text="Forex 50"
+                            android:textColor="#64748B"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/btn_ta_mkt_filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="24dp"
+                        android:background="@drawable/bg_ta_nav_pill_active"
+                        android:gravity="center"
+                        android:paddingLeft="9dp"
+                        android:paddingRight="9dp"
+                        android:text="Filter"
+                        android:textColor="#334155"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Main Google-Finance White Card -->
+                <LinearLayout
+                    android:id="@+id/card_ta_market_main"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_turntable_card"
+                    android:orientation="vertical"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <!-- Subtitle: 1 Bank Central Asia Tbk. equals -->
+                    <TextView
+                        android:id="@+id/txt_ta_mkt_equals_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1 Bank Central Asia Tbk. equals"
+                        android:textColor="#64748B"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:singleLine="true" />
+
+                    <!-- Price Header + Right Percentage Badge -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/btn_ta_mkt_price_edit_target"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp"
+                            android:paddingRight="6dp">
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_price"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="5.600"
+                                android:textColor="#0F172A"
+                                android:textSize="15.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_currency_unit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="4dp"
+                                android:text="IDR"
+                                android:textColor="#64748B"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/txt_ta_mkt_change"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_ta_green_badge"
+                            android:paddingLeft="7dp"
+                            android:paddingRight="7dp"
+                            android:paddingTop="1.5dp"
+                            android:paddingBottom="1.5dp"
+                            android:text="↗ +0.00%"
+                            android:textColor="#15803D"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Live Audio Metadata Row -->
+                    <TextView
+                        android:id="@+id/txt_ta_mkt_sub_meta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:singleLine="true"
+                        android:ellipsize="end"
+                        android:text="● Live Audio · EdiSound · IDX:BBCA"
+                        android:textColor="#64748B"
+                        android:textSize="8sp" />
+
+                    <!-- 5 Viz Mode Tabs + Spectrum Label -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:layout_marginTop="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="19dp"
+                            android:background="@drawable/bg_ta_tab_inactive"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="1.5dp">
+
+                            <TextView
+                                android:id="@+id/btn_ta_viz_bass"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:text="BASS"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btn_ta_viz_mid"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:text="MID"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btn_ta_viz_full"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:background="@drawable/bg_ta_nav_pill_active"
+                                android:text="FULL"
+                                android:textColor="#0F172A"
+                                android:textSize="7.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btn_ta_viz_wave"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:text="WAVE"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/btn_ta_viz_max"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:text="MAX"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/txt_ta_mkt_viz_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Spectrum"
+                            android:textColor="#94A3B8"
+                            android:textSize="8sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Audio-Reactive Chart Canvas (72dp min fits all Market + Queue controls above MiniPlayer on 720x720) -->
+                    <com.edisound.player.skins.turntable.MarketOscilloscopeView
+                        android:id="@+id/view_ta_market_oscilloscope"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:minHeight="72dp"
+                        android:layout_marginTop="2dp"
+                        android:background="#FAFBFC" />
+
+                    <!-- Converter Row 1: Amount + Base Asset Selector Dropdown -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="27dp"
+                        android:layout_marginTop="3dp"
+                        android:background="@drawable/bg_ta_converter_box"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="2.5dp">
+
+                        <EditText
+                            android:id="@+id/edit_ta_mkt_amount"
+                            android:layout_width="52dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_ta_nav_pill_active"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:singleLine="true"
+                            android:text="1"
+                            android:textColor="#0F172A"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/btn_ta_mkt_asset_selector"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="4dp"
+                            android:background="@drawable/bg_ta_nav_pill_active"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp">
+
+                            <ImageView
+                                android:id="@+id/img_ta_mkt_asset_icon"
+                                android:layout_width="15dp"
+                                android:layout_height="15dp"
+                                android:scaleType="fitCenter" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_ticker"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="5dp"
+                                android:text="IDX:BBCA"
+                                android:textColor="#0F172A"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_name"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginLeft="4dp"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:text="Bank Central Asia Tbk."
+                                android:textColor="#64748B"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="▾"
+                                android:textColor="#64748B"
+                                android:textSize="9.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Converter Row 2: Converted Value + Target Currency Selector Dropdown -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="27dp"
+                        android:layout_marginTop="2.5dp"
+                        android:background="@drawable/bg_ta_converter_box"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="2.5dp">
+
+                        <TextView
+                            android:id="@+id/txt_ta_mkt_converted_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:minWidth="52dp"
+                            android:maxWidth="112dp"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:background="@drawable/bg_ta_nav_pill_active"
+                            android:gravity="center"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:text="5.600"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:id="@+id/btn_ta_mkt_currency_selector"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="4dp"
+                            android:background="@drawable/bg_ta_nav_pill_active"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp">
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_target_flag"
+                                android:layout_width="18dp"
+                                android:layout_height="14dp"
+                                android:background="@drawable/bg_ta_tab_inactive"
+                                android:gravity="center"
+                                android:text="ID"
+                                android:textColor="#0F172A"
+                                android:textSize="7sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_target_code"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="5dp"
+                                android:text="IDR"
+                                android:textColor="#0F172A"
+                                android:textSize="9sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_mkt_target_name"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginLeft="4dp"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:text="Rupiah Indonesia"
+                                android:textColor="#64748B"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="▾"
+                                android:textColor="#64748B"
+                                android:textSize="9.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Bottom Strip inside Market Card: Queue • Sequential + Shuffle/Prev/Next -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txt_ta_mkt_queue_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Queue • Sequential"
+                            android:textColor="#64748B"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="20dp"
+                            android:background="@drawable/bg_ta_converter_box"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:padding="1.5dp">
+
+                            <ImageButton
+                                android:id="@+id/btn_ta_mkt_shuf"
+                                android:layout_width="22dp"
+                                android:layout_height="18dp"
+                                android:background="@null"
+                                android:padding="3.5dp"
+                                android:scaleType="fitCenter"
+                                android:tint="#0F172A"
+                                android:src="@drawable/ic_shuffle" />
+
+                            <ImageButton
+                                android:id="@+id/btn_ta_mkt_prev"
+                                android:layout_width="22dp"
+                                android:layout_height="18dp"
+                                android:background="@null"
+                                android:padding="3.5dp"
+                                android:scaleType="fitCenter"
+                                android:tint="#0F172A"
+                                android:src="@drawable/ic_skip_previous" />
+
+                            <ImageButton
+                                android:id="@+id/btn_ta_mkt_next"
+                                android:layout_width="22dp"
+                                android:layout_height="18dp"
+                                android:background="@null"
+                                android:padding="3.5dp"
+                                android:scaleType="fitCenter"
+                                android:tint="#0F172A"
+                                android:src="@drawable/ic_skip_next" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Fullscreen Portrait Only: Full Synced Lyrics Panel below Market Card -->
+                <LinearLayout
+                    android:id="@+id/layout_ta_market_lyrics"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_turntable_card"
+                    android:orientation="vertical"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="4dp"
+                        android:text="SYNCED LYRICS"
+                        android:textColor="#15803D"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <ListView
+                        android:id="@+id/list_ta_market_lyrics"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="4dp"
+                        android:cacheColorHint="@android:color/transparent"
+                        android:divider="@null"
+                        android:listSelector="@android:color/transparent"
+                        android:scrollbars="vertical" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ================= PAGE 3: SETTINGS TAB (Images 8 & 9) ================= -->
+        <ViewFlipper
+            android:id="@+id/flipper_ta_settings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F8F9FB">
+
+            <!-- Settings Child 0: Main Settings Menu List (7 Cards matching Image 8) -->
+            <ScrollView
+                android:id="@+id/ta_page_settings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- 1. Skins -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_skins"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box"
+                            android:padding="8dp"
+                            android:tint="#334155"
+                            android:src="@drawable/ic_settings" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Skins"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="Player Skins · Turntable Air, Default EdiSound, Zune 3D"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 3. Library & Storage -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_library"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box"
+                            android:padding="8dp"
+                            android:tint="#334155"
+                            android:src="@drawable/ic_folder" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Library &amp; Storage"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="EdiSound Engine · Local folder scanner"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 4. Volume -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_brightness"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box"
+                            android:padding="8dp"
+                            android:tint="#334155"
+                            android:src="@drawable/ic_eq" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Volume"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="Media audio output volume control"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 5. Physical Keyboard -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_keyboard"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <TextView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box"
+                            android:gravity="center"
+                            android:text="KEY"
+                            android:textColor="#334155"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Physical Keyboard"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="Space, N, P, M, L, S, Enter, Backspace"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 6. About Turntable Air -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_about"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box"
+                            android:padding="8dp"
+                            android:tint="#334155"
+                            android:src="@drawable/ic_music" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="About Turntable Air"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="Clean light-mode skin · 1:1 Square 720×720"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <!-- 7. Support Project -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_menu_support"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="12dp"
+                        android:paddingRight="12dp">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_ta_icon_box_rose"
+                            android:padding="8dp"
+                            android:tint="#BE123C"
+                            android:src="@drawable/ic_support" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Support Project"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:text="SociaBuzz &amp; QRIS · Support EdiSound development"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="&gt;"
+                            android:textColor="#94A3B8"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Settings Child 1: Skins Sub-View (Matches Image 9 100%) -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/btn_ta_skins_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&lt; Back to Settings"
+                        android:textColor="#475569"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Skins"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Select Player Skin"
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                    <!-- Card 1: Turntable Air -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_skin_turntable"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_ta_skin_card_selected"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="Turntable Air"
+                                        android:textColor="#0F172A"
+                                        android:textSize="13sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/txt_ta_skin_turntable_check"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginLeft="8dp"
+                                        android:background="@drawable/bg_ta_green_badge"
+                                        android:paddingLeft="6dp"
+                                        android:paddingRight="6dp"
+                                        android:paddingTop="1dp"
+                                        android:paddingBottom="1dp"
+                                        android:text="ACTIVE / DEFAULT"
+                                        android:textColor="#15803D"
+                                        android:textSize="8sp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Clean Light Vinyl"
+                                    android:textColor="#4F46E5"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/radio_ta_skin_turntable"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_ta_radio_selected"
+                                android:gravity="center"
+                                android:text="✓"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Clean light-mode interface with a revolving vinyl disc and high-legibility 1:1 square layout."
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Card 2: Default EdiSound Mode -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_skin_default"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Default EdiSound Mode"
+                                    android:textColor="#0F172A"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Classic Minimalist List"
+                                    android:textColor="#4F46E5"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txt_ta_skin_default_check"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_ta_radio_unselected"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Classic clean list &amp; high-density per-track DAP playback layout."
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <!-- Card 3: Zune 3D -->
+                    <LinearLayout
+                        android:id="@+id/btn_ta_skin_zune"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Zune 3D"
+                                    android:textColor="#0F172A"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:text="Dark Retro Typography"
+                                    android:textColor="#4F46E5"
+                                    android:textSize="10sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txt_ta_skin_zune_check"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_ta_radio_unselected"
+                                android:gravity="center"
+                                android:text=""
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Dark retro 3D coverflow &amp; oversized typography interface."
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Settings Child 2: Library & Storage Sub-View -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/btn_ta_lib_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="&lt; Back to Settings"
+                    android:textColor="#475569"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Library &amp; Storage"
+                    android:textColor="#0F172A"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="EdiSound Local Folder Scanner"
+                    android:textColor="#64748B"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_turntable_card"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ACTIVE MUSIC FOLDER"
+                        android:textColor="#64748B"
+                        android:textSize="9sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txt_ta_lib_folder_path"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="/mnt/sdcard/Music"
+                        android:textColor="#0F172A"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txt_ta_lib_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="0 tracks indexed"
+                        android:textColor="#15803D"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_ta_lib_browse"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_ta_tab_active"
+                    android:gravity="center"
+                    android:text="Change Music Folder..."
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_ta_lib_rescan"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_turntable_card"
+                    android:gravity="center"
+                    android:text="Rescan Library"
+                    android:textColor="#0F172A"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Settings Child 3: Volume Sub-View -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/btn_ta_bright_back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="&lt; Back to Settings"
+                    android:textColor="#475569"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Volume"
+                    android:textColor="#0F172A"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_turntable_card"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/txt_ta_bright_val"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="75%"
+                        android:textColor="#0F172A"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MEDIA VOLUME"
+                        android:textColor="#64748B"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_ta_brightness"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:max="100"
+                        android:progress="75" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Settings Child 4: Physical Keyboard Sub-View -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/btn_ta_kbd_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&lt; Back to Settings"
+                        android:textColor="#475569"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Physical Keyboard"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SPACE — Play / Pause Track"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="N / P — Next / Previous Track"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="M — Market Visualizer"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="L — Toggle Vinyl / Synced Lyrics"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="S — Shuffle  •  DEL — Back"
+                            android:textColor="#0F172A"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Settings Child 5: About Turntable Air Sub-View -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/btn_ta_about_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&lt; Back to Settings"
+                        android:textColor="#475569"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Turntable Air"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Clean light-mode skin for EdiSound, engineered with large high-legibility controls for 1:1 square &amp; compact displays."
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="✓ Tactile Vinyl Turntable with animated tonearm &amp; .lrc lyrics"
+                            android:textColor="#334155"
+                            android:textSize="11sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="✓ 3 browse modes: List, Cards Carousel &amp; Market Audio Visualizer"
+                            android:textColor="#334155"
+                            android:textSize="11sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="✓ 160 Market assets &amp; 50 currency converters offline"
+                            android:textColor="#334155"
+                            android:textSize="11sp" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="✓ Seamless skin switching: Turntable Air, Default EdiSound, Zune 3D"
+                            android:textColor="#334155"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- Settings Child 6: Support Project Sub-View -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/btn_ta_support_back"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="&lt; Back to Settings"
+                        android:textColor="#475569"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Support Project"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_turntable_card"
+                        android:padding="12dp"
+                        android:text="Thank you for using EdiSound! This project, along with all its interface themes, is independently crafted with passion. If you'd like to support ongoing development and future updates across EdiSound, you can leave a tip via SociaBuzz or scan the QRIS code below. Every bit of support is deeply appreciated!"
+                        android:textColor="#475569"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <!-- Left QRIS Card -->
+                        <LinearLayout
+                            android:id="@+id/card_ta_support"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginRight="6dp"
+                            android:background="@drawable/bg_turntable_card"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Toserba Irfan Store"
+                                android:textColor="#0F172A"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+
+                            <ImageView
+                                android:id="@+id/img_ta_qris_thumb"
+                                android:layout_width="86dp"
+                                android:layout_height="86dp"
+                                android:layout_marginTop="6dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/qris_support" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:background="@drawable/bg_ta_tab_inactive"
+                                android:paddingLeft="8dp"
+                                android:paddingRight="8dp"
+                                android:paddingTop="3dp"
+                                android:paddingBottom="3dp"
+                                android:text="Tap QRIS to zoom"
+                                android:textColor="#475569"
+                                android:textSize="9sp" />
+                        </LinearLayout>
+
+                        <!-- Right SociaBuzz Card -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="6dp"
+                            android:background="@drawable/bg_turntable_card"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="SociaBuzz Tip Jar"
+                                android:textColor="#0F172A"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/bg_ta_green_badge"
+                                android:paddingLeft="6dp"
+                                android:paddingRight="6dp"
+                                android:paddingTop="2dp"
+                                android:paddingBottom="2dp"
+                                android:text="sociabuzz.com/irfanae"
+                                android:textColor="#15803D"
+                                android:textSize="9sp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1"
+                                android:layout_marginTop="6dp"
+                                android:text="Supports GoPay, OVO, DANA, ShopeePay, Credit Card &amp; International payments."
+                                android:textColor="#64748B"
+                                android:textSize="9sp" />
+
+                            <TextView
+                                android:id="@+id/btn_ta_sociabuzz"
+                                android:layout_width="match_parent"
+                                android:layout_height="30dp"
+                                android:background="@drawable/bg_ta_tab_active"
+                                android:gravity="center"
+                                android:text="Open SociaBuzz ↗"
+                                android:textColor="#FFFFFF"
+                                android:textSize="10sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </ViewFlipper>
+
+        <!-- ================= PAGE 4: FULL NOW PLAYING VIEW (Image 4 1:1 Parity) ================= -->
+        <LinearLayout
+            android:id="@+id/ta_page_player"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="#FFFFFF">
+
+            <!-- Player Top Bar (No Menu Header): Circular Chevron Down | Now Playing Pill | Circular Lyrics/Vinyl -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:background="#FFFFFF">
+
+                <ImageButton
+                    android:id="@+id/btn_ta_player_back"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_ta_circle_btn"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_chevron_down"
+                    android:tint="#0F172A" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:background="@drawable/bg_ta_tab_inactive"
+                    android:gravity="center"
+                    android:paddingLeft="11dp"
+                    android:paddingRight="11dp"
+                    android:text="✦ Now Playing"
+                    android:textColor="#334155"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/btn_ta_shuffle"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_marginRight="6dp"
+                    android:background="@drawable/bg_ta_circle_btn"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_shuffle"
+                    android:tint="#0F172A" />
+
+                <TextView
+                    android:id="@+id/btn_ta_toggle_lyrics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:gravity="center"
+                    android:paddingLeft="9dp"
+                    android:paddingRight="9dp"
+                    android:background="@drawable/bg_ta_circle_btn"
+                    android:text="♪"
+                    android:textColor="#0F172A"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Center Stage: Frosted Acrylic Turntable OR Synced Lyrics -->
+            <ViewFlipper
+                android:id="@+id/flipper_ta_player_content"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <!-- Stage 0: Frosted Vinyl Turntable View (Self-squares inside available height) -->
+                <com.edisound.player.skins.turntable.FrostedTurntableView
+                    android:id="@+id/view_ta_frosted_turntable"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- Stage 1: Full Synced Lyrics (1:1 Image 11 LyricsView.tsx) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:background="#FFFFFF">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingLeft="14dp"
+                        android:paddingRight="14dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingRight="8dp">
+
+                            <TextView
+                                android:id="@+id/txt_ta_lyrics_title"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:text="No Track Loaded"
+                                android:textColor="#0F172A"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_ta_lyrics_artist"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:singleLine="true"
+                                android:ellipsize="end"
+                                android:text="Unknown Artist"
+                                android:textColor="#64748B"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/btn_ta_lyrics_back"
+                            android:layout_width="wrap_content"
+                            android:layout_height="26dp"
+                            android:background="@drawable/bg_ta_tab_inactive"
+                            android:gravity="center"
+                            android:paddingLeft="11dp"
+                            android:paddingRight="11dp"
+                            android:text="◉ Vinyl View"
+                            android:textColor="#0F172A"
+                            android:textSize="9.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ListView
+                        android:id="@+id/list_ta_lyrics"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:divider="@null"
+                        android:listSelector="@android:color/transparent"
+                        android:cacheColorHint="@android:color/transparent"
+                        android:scrollbars="vertical"
+                        android:paddingLeft="4dp"
+                        android:paddingRight="4dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:text="Tap any lyric line to seek audio • Tap &quot;Vinyl View&quot; to return"
+                        android:textColor="#94A3B8"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+            </ViewFlipper>
+
+            <!-- Bottom Metadata + Live Single Lyric + Dark Seekbar + 5 Transport Controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="6dp"
+                android:background="#FFFFFF">
+
+                <LinearLayout
+                    android:id="@+id/layout_ta_player_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Title + Heart & Add to Playlist Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ta_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="No Track Loaded"
+                            android:textColor="#0F172A"
+                            android:textSize="14.5sp"
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <ImageButton
+                            android:id="@+id/btn_ta_fav"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_marginLeft="6dp"
+                            android:background="@null"
+                            android:src="@drawable/ic_fav"
+                            android:tint="#0F172A"
+                            android:scaleType="fitCenter"
+                            android:padding="4dp" />
+
+                        <ImageButton
+                            android:id="@+id/btn_ta_add_playlist"
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_marginLeft="4dp"
+                            android:background="@null"
+                            android:src="@drawable/ic_playlist"
+                            android:tint="#0F172A"
+                            android:scaleType="fitCenter"
+                            android:padding="4dp" />
+                    </LinearLayout>
+
+                    <!-- Artist + Audio Format Chips Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/txt_ta_artist"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxWidth="150dp"
+                            android:text="Unknown Artist"
+                            android:textColor="#334155"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/txt_ta_codec"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="6dp"
+                            android:background="@drawable/bg_ta_tab_inactive"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:paddingTop="1.5dp"
+                            android:paddingBottom="1.5dp"
+                            android:text="FLAC"
+                            android:textColor="#334155"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txt_ta_sample_rate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="4dp"
+                            android:background="@drawable/bg_ta_tab_inactive"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:paddingTop="1.5dp"
+                            android:paddingBottom="1.5dp"
+                            android:text="44.1 kHz"
+                            android:textColor="#334155"
+                            android:textSize="8.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Single-line Left-Aligned Live Lyric Row -->
+                    <LinearLayout
+                        android:id="@+id/layout_ta_live_lyric"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:background="@drawable/bg_ta_dot_active" />
+
+                        <TextView
+                            android:id="@+id/txt_ta_lyric"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="6dp"
+                            android:text="♪ Ready for playback"
+                            android:textColor="#475569"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Sleek Dark Seekbar + Dual Left/Right Time Labels -->
+                <SeekBar
+                    android:id="@+id/seekbar_ta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:minHeight="14dp"
+                    android:maxHeight="3dp"
+                    android:paddingLeft="4dp"
+                    android:paddingRight="4dp"
+                    android:progressDrawable="@drawable/seekbar_ta_dark_progress"
+                    android:thumb="@drawable/thumb_ta_circle"
+                    android:thumbOffset="5dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_ta_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00"
+                        android:textColor="#64748B"
+                        android:textSize="9.5sp"
+                        android:fontFamily="monospace" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/txt_ta_total_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00"
+                        android:textColor="#64748B"
+                        android:textSize="9.5sp"
+                        android:fontFamily="monospace" />
+                </LinearLayout>
+
+                <!-- Symmetric Transport Row: [Repeat]   [Prev] [Play/Pause] [Next] -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageButton
+                        android:id="@+id/btn_ta_mode"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@null"
+                        android:src="@drawable/ic_repeat"
+                        android:tint="#0F172A"
+                        android:scaleType="fitCenter"
+                        android:padding="6dp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/btn_ta_prev"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@null"
+                        android:src="@drawable/ic_skip_previous"
+                        android:tint="#0F172A"
+                        android:scaleType="fitCenter"
+                        android:padding="6dp" />
+
+                    <FrameLayout
+                        android:id="@+id/btn_ta_play_pause"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_marginLeft="14dp"
+                        android:layout_marginRight="14dp"
+                        android:background="@drawable/bg_turntable_play_btn">
+
+                        <ImageView
+                            android:id="@+id/img_ta_play_icon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_play_white"
+                            android:scaleType="fitCenter" />
+                    </FrameLayout>
+
+                    <ImageButton
+                        android:id="@+id/btn_ta_next"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@null"
+                        android:src="@drawable/ic_skip_next"
+                        android:tint="#0F172A"
+                        android:scaleType="fitCenter"
+                        android:padding="6dp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <View
+                        android:layout_width="32dp"
+                        android:layout_height="32dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ViewFlipper>
+
+    <!-- ================= PERSISTENT BOTTOM MINI-PLAYER BAR ================= -->
+    <LinearLayout
+        android:id="@+id/layout_ta_mini_player"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:visibility="gone">
+
+        <!-- Thin 2dp Top Dark Progress Line -->
+        <ProgressBar
+            android:id="@+id/progress_ta_mini"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:max="1000"
+            android:progress="0"
+            android:progressDrawable="@drawable/seekbar_ta_dark_progress" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingLeft="12dp"
+            android:paddingRight="10dp">
+
+            <com.edisound.player.ui.widget.RoundedArtworkView
+                android:id="@+id/img_ta_mini_art"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_cover_placeholder"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="10dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txt_ta_mini_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#0F172A"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:singleLine="true"
+                    android:ellipsize="marquee" />
+
+                <TextView
+                    android:id="@+id/txt_ta_mini_artist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#64748B"
+                    android:textSize="10sp"
+                    android:singleLine="true" />
+            </LinearLayout>
+
+            <!-- 3 Clean Borderless Icons: Heart, Play/Pause, Add to Playlist -->
+            <ImageButton
+                android:id="@+id/btn_ta_mini_fav"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@null"
+                android:src="@drawable/ic_fav"
+                android:tint="#0F172A"
+                android:scaleType="fitCenter"
+                android:padding="7dp" />
+
+            <ImageButton
+                android:id="@+id/btn_ta_mini_play_pause"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginLeft="4dp"
+                android:background="@null"
+                android:src="@drawable/ic_play_dark"
+                android:tint="#0F172A"
+                android:scaleType="fitCenter"
+                android:padding="7dp" />
+
+            <ImageButton
+                android:id="@+id/btn_ta_mini_playlist"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginLeft="4dp"
+                android:background="@null"
+                android:src="@drawable/ic_playlist"
+                android:tint="#0F172A"
+                android:scaleType="fitCenter"
+                android:padding="7dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,32 @@
+# Gradle & Build Output
+.gradle/
+build/
+app/build/
+app/.cxx/
+
+# Local configuration
+local.properties
+
+# Local JDK
+jdk8u442-b06/
+
+# IDE / Editor
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+
+# Cache & log files
+*.dat
+*.tmp
+*.log
+last_crash.txt
+
+# Output artifacts
+*.apk
+*.aab
+
+# OS files
+.DS_Store
+Thumbs.db

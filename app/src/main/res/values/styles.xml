@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base application theme using AppCompat v7 (21.0.3) -->
+    <style name="Theme.EdiSound" parent="Theme.EdiSound.Dark" />
+
+    <!-- 1. Dark Theme (M3 Charcoal / Obsidian - Default) -->
+    <style name="Theme.EdiSound.Dark" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/bg_surface</item>
+        <item name="colorPrimaryDark">@color/bg_screen</item>
+        <item name="colorAccent">@color/accent_primary</item>
+        
+        <item name="android:windowBackground">@color/bg_screen</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        
+        <item name="android:listViewStyle">@style/Widget.EdiSound.ListView</item>
+    </style>
+
+    <!-- 2. AMOLED Dark Theme (#000000 True Pitch Black) -->
+    <style name="Theme.EdiSound.Amoled" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/bg_amoled_surface</item>
+        <item name="colorPrimaryDark">@color/bg_amoled_screen</item>
+        <item name="colorAccent">@color/accent_primary</item>
+        
+        <item name="android:windowBackground">@color/bg_amoled_screen</item>
+        <item name="android:colorBackground">@color/bg_amoled_screen</item>
+        <item name="android:textColorPrimary">@color/text_amoled_primary</item>
+        <item name="android:textColorSecondary">@color/text_amoled_secondary</item>
+        
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        
+        <item name="android:listViewStyle">@style/Widget.EdiSound.ListView</item>
+    </style>
+
+    <!-- 3. Light Theme -->
+    <style name="Theme.EdiSound.Light" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/bg_light_surface</item>
+        <item name="colorPrimaryDark">@color/bg_light_screen</item>
+        <item name="colorAccent">@color/accent_light_primary</item>
+        
+        <item name="android:windowBackground">@color/bg_light_screen</item>
+        <item name="android:colorBackground">@color/bg_light_screen</item>
+        <item name="android:textColorPrimary">@color/text_light_primary</item>
+        <item name="android:textColorSecondary">@color/text_light_secondary</item>
+        
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        
+        <item name="android:listViewStyle">@style/Widget.EdiSound.ListView</item>
+    </style>
+
+    <style name="Widget.EdiSound.ListView" parent="android:Widget.ListView">
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="android:fadingEdge">none</item>
+        <item name="android:overScrollMode">never</item>
+        <item name="android:cacheColorHint">@android:color/transparent</item>
+    </style>
+
+    <style name="SettingsCategoryCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:background">@drawable/bg_setting_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SettingsCategoryIcon">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_marginRight">9dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
+    <style name="SettingsCategoryText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="SettingsCategoryTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="SettingsCategoryValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginRight">2dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">8sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="SettingsCategoryChevron">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="SettingsChoiceCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:background">@drawable/bg_setting_card</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="FormatGridCard">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">58dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginRight">5dp</item>
+        <item name="android:layout_marginBottom">7dp</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingLeft">9dp</item>
+        <item name="android:paddingRight">6dp</item>
+        <item name="android:background">@drawable/bg_format_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container_default_edisound"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main">
+
+    <ViewFlipper
+        android:id="@+id/view_flipper_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Screen 0: Music Library -->
+        <include
+            android:id="@+id/include_library"
+            layout="@layout/view_library"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Screen 1: Now Playing -->
+        <include
+            android:id="@+id/include_now_playing"
+            layout="@layout/view_now_playing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Screen 2: Synced Lyrics -->
+        <include
+            android:id="@+id/include_lyrics"
+            layout="@layout/view_lyrics"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </ViewFlipper>
+
+</FrameLayout>

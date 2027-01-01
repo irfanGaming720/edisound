@@ -1,0 +1,762 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_main"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp">
+
+    <!-- Top Action Bar Header -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/header_height"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btn_settings_back"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_pill_control"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back" />
+
+        <TextView
+            android:id="@+id/txt_settings_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:text="Settings" />
+
+    </RelativeLayout>
+
+    <!-- Settings category cards, following the expandable web settings list. -->
+    <ScrollView
+        android:id="@+id/scroll_settings_categories"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
+
+            <LinearLayout android:id="@+id/card_setting_appearance" style="@style/SettingsCategoryCard">
+                <ImageView style="@style/SettingsCategoryIcon" android:src="@drawable/ic_settings" />
+                <LinearLayout style="@style/SettingsCategoryText">
+                    <TextView style="@style/SettingsCategoryTitle" android:text="Appearance" />
+                </LinearLayout>
+                <TextView android:id="@+id/value_setting_appearance" style="@style/SettingsCategoryValue" android:text="DARK" />
+                <TextView style="@style/SettingsCategoryChevron" android:text="›" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/card_setting_library" style="@style/SettingsCategoryCard">
+                <ImageView style="@style/SettingsCategoryIcon" android:src="@drawable/ic_folder" />
+                <LinearLayout style="@style/SettingsCategoryText">
+                    <TextView style="@style/SettingsCategoryTitle" android:text="Library &amp; Storage" />
+                </LinearLayout>
+                <TextView android:id="@+id/value_setting_library" style="@style/SettingsCategoryValue" android:text="0 TRACKS" />
+                <TextView style="@style/SettingsCategoryChevron" android:text="›" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/card_setting_volume" style="@style/SettingsCategoryCard">
+                <ImageView style="@style/SettingsCategoryIcon" android:src="@drawable/ic_volume" />
+                <LinearLayout style="@style/SettingsCategoryText">
+                    <TextView style="@style/SettingsCategoryTitle" android:text="Volume" />
+                </LinearLayout>
+                <TextView android:id="@+id/value_setting_volume" style="@style/SettingsCategoryValue" android:text="100%" />
+                <TextView style="@style/SettingsCategoryChevron" android:text="›" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/card_setting_keyboard" style="@style/SettingsCategoryCard">
+                <ImageView style="@style/SettingsCategoryIcon" android:src="@drawable/ic_back" />
+                <LinearLayout style="@style/SettingsCategoryText">
+                    <TextView style="@style/SettingsCategoryTitle" android:text="Physical Keyboard" />
+                </LinearLayout>
+                <TextView style="@style/SettingsCategoryChevron" android:text="›" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/card_setting_about" style="@style/SettingsCategoryCard">
+                <ImageView style="@style/SettingsCategoryIcon" android:src="@drawable/ic_music" />
+                <LinearLayout style="@style/SettingsCategoryText">
+                    <TextView style="@style/SettingsCategoryTitle" android:text="About EdiSound" />
+                </LinearLayout>
+                <TextView android:id="@+id/value_setting_about" style="@style/SettingsCategoryValue" android:text="1.0.01" />
+                <TextView style="@style/SettingsCategoryChevron" android:text="›" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_setting_support"
+                style="@style/SettingsCategoryCard">
+                <ImageView
+                    style="@style/SettingsCategoryIcon"
+                    android:src="@drawable/ic_support" />
+                <LinearLayout
+                    style="@style/SettingsCategoryText">
+                    <TextView
+                        style="@style/SettingsCategoryTitle"
+                        android:text="Support Project" />
+                </LinearLayout>
+                <TextView
+                    style="@style/SettingsCategoryChevron"
+                    android:text="›" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Settings Content Flipper -->
+    <ViewFlipper
+        android:id="@+id/flipper_settings"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+
+        <!-- TAB 1: APPEARANCE -->
+        <ScrollView
+            android:id="@+id/scroll_settings_appearance"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdge="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <!-- Player Display Mode Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Player Display Mode"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_surface"
+                    android:padding="8dp">
+
+                    <TextView android:id="@+id/option_mode_default" style="@style/SettingsChoiceCard" android:text="Default Player Mode" />
+                    <TextView android:id="@+id/option_mode_retro" style="@style/SettingsChoiceCard" android:text="Retro Deck Mode" />
+
+                    <TextView
+                        android:id="@+id/txt_retro_accent_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Retro Deck primary accent (Campbell Powershell)"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9sp"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/retro_accent_swatches"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                            <View android:id="@+id/swatch_accent_emerald" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Blue" />
+                            <View android:id="@+id/swatch_accent_lime" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Cyan" />
+                            <View android:id="@+id/swatch_accent_amber" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Green" />
+                            <View android:id="@+id/swatch_accent_yellow" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Yellow" />
+                            <View android:id="@+id/swatch_accent_crimson" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Purple" />
+                            <View android:id="@+id/swatch_accent_coral" android:layout_width="34dp" android:layout_height="28dp" android:contentDescription="Red" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
+                            <View android:id="@+id/swatch_accent_cyan" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Blue" />
+                            <View android:id="@+id/swatch_accent_blue" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Cyan" />
+                            <View android:id="@+id/swatch_accent_ultraviolet" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Green" />
+                            <View android:id="@+id/swatch_accent_magenta" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Yellow" />
+                            <View android:id="@+id/swatch_accent_mint" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Purple" />
+                            <View android:id="@+id/swatch_accent_white" android:layout_width="34dp" android:layout_height="28dp" android:contentDescription="Bright Red" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/txt_retro_accent_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9sp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/txt_retro_secondary_accent_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Retro Deck secondary accent (selection &amp; highlights)"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9sp"
+                        android:visibility="gone" />
+                    <LinearLayout
+                        android:id="@+id/retro_secondary_accent_swatches"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_vertical"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                            <View android:id="@+id/swatch_secondary_0" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Blue" />
+                            <View android:id="@+id/swatch_secondary_1" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Cyan" />
+                            <View android:id="@+id/swatch_secondary_2" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Green" />
+                            <View android:id="@+id/swatch_secondary_3" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Yellow" />
+                            <View android:id="@+id/swatch_secondary_4" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Purple" />
+                            <View android:id="@+id/swatch_secondary_5" android:layout_width="34dp" android:layout_height="28dp" android:contentDescription="Red" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp">
+                            <View android:id="@+id/swatch_secondary_6" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Blue" />
+                            <View android:id="@+id/swatch_secondary_7" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Cyan" />
+                            <View android:id="@+id/swatch_secondary_8" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Green" />
+                            <View android:id="@+id/swatch_secondary_9" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Yellow" />
+                            <View android:id="@+id/swatch_secondary_10" android:layout_width="34dp" android:layout_height="28dp" android:layout_marginRight="8dp" android:contentDescription="Bright Purple" />
+                            <View android:id="@+id/swatch_secondary_11" android:layout_width="34dp" android:layout_height="28dp" android:contentDescription="Bright Red" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/txt_retro_secondary_accent_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Skins"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="6dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_surface"
+                    android:padding="8dp">
+                    <TextView android:id="@+id/option_skin_default" style="@style/SettingsChoiceCard" android:text="EdiSound Default Skins" />
+                    <TextView android:id="@+id/option_skin_turntable" style="@style/SettingsChoiceCard" android:text="Turntable Air" />
+                    <TextView android:id="@+id/option_skin_zune" style="@style/SettingsChoiceCard" android:text="Zune 3D" />
+                    <TextView
+                        android:id="@+id/txt_skin_scan_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingLeft="10dp"
+                        android:paddingTop="3dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="9sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 2: LIBRARY -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdge="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Music Directory"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="6dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_surface"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:text="Active Folder Path:" />
+
+                    <TextView
+                        android:id="@+id/txt_settings_folder_path"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="10dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:typeface="monospace"
+                        android:text="/accounts/1000/shared/music" />
+
+                    <TextView
+                        android:id="@+id/txt_settings_track_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/accent_secondary"
+                        android:textSize="11sp"
+                        android:layout_marginBottom="12dp"
+                        android:text="0 tracks loaded" />
+
+                    <!-- Action Buttons -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_settings_change_folder"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_pill_primary"
+                            android:textColor="@color/on_accent_primary"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:text="Change Folder" />
+
+                        <Button
+                            android:id="@+id/btn_settings_rescan"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/bg_pill_secondary"
+                            android:textColor="@color/text_primary"
+                            android:textSize="11sp"
+                            android:text="Rescan Library" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 3: ABOUT -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdge="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:paddingBottom="16dp">
+
+                <!-- App Identity -->
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="4dp"
+                    android:src="@drawable/ic_launcher_placeholder" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/app_name"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Version v1.0.01"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <!-- What's New Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_surface"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="What's New in This Version"
+                        android:textColor="@color/accent_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+
+                    <TextView
+                        android:id="@+id/txt_whats_new"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.2"
+                        android:textColor="@color/text_primary"
+                        android:textSize="10sp"
+                        android:text="Release Notes:\n- Native playback support for OPUS, FLAC, MP3, and standard local audio formats.\n- Designed and proportioned specifically for 1:1 square displays (720x720).\n- Synchronized .LRC lyrics viewer with tap-to-seek and offline caching.\n- Physical QWERTY keyboard shortcuts for quick playback navigation.\n- Multiple player skins and customizable Retro Deck accent colors." />
+
+                </LinearLayout>
+
+                <!-- Support Project Link inside About Tab -->
+                <LinearLayout
+                    android:id="@+id/btn_about_open_support"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_setting_card"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        style="@style/SettingsCategoryIcon"
+                        android:src="@drawable/ic_support" />
+                    <LinearLayout
+                        style="@style/SettingsCategoryText">
+                        <TextView
+                            style="@style/SettingsCategoryTitle"
+                            android:text="Support EdiSound" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="10sp"
+                            android:text="Drop a tip via SociaBuzz or QRIS" />
+                    </LinearLayout>
+                    <TextView
+                        style="@style/SettingsCategoryChevron"
+                        android:text="›" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+            <!-- TAB 4: SUPPORT PROJECT -->
+        <ScrollView
+            android:id="@+id/scroll_settings_support"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdge="none"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="16dp">
+
+                <!-- 1. Appreciation Message Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_support_card_16dp"
+                    android:padding="12dp"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Huge thanks for listening with EdiSound! Every theme and feature here is built independently out of pure love for clean music players. If you enjoy using the app and want to fuel future updates, feel free to drop a tip via SociaBuzz or scan the QRIS code below. Your support means a lot!" />
+
+                </LinearLayout>
+
+                <!-- 2. Two-Column Balanced Grid Below Message -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:baselineAligned="false">
+
+                    <!-- Left Card — QRIS Thumbnail (Toserba Irfan Store) -->
+                    <LinearLayout
+                        android:id="@+id/card_qris_thumbnail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginRight="4dp"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:background="@drawable/bg_setting_card"
+                        android:padding="8dp"
+                        android:focusable="true"
+                        android:clickable="true">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:singleLine="true"
+                            android:ellipsize="end"
+                            android:layout_marginBottom="6dp"
+                            android:text="QRIS • Toserba Irfan Store" />
+
+                        <!-- White inner QR frame -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_qris_frame"
+                            android:padding="6dp"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:id="@+id/img_qris_thumbnail"
+                                android:layout_width="match_parent"
+                                android:layout_height="135dp"
+                                android:maxHeight="145dp"
+                                android:adjustViewBounds="true"
+                                android:scaleType="fitCenter"
+                                android:contentDescription="QRIS Toserba Irfan Store" />
+                        </LinearLayout>
+
+                        <!-- Bottom hint pill -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_qris_hint_pill"
+                            android:paddingLeft="8dp"
+                            android:paddingRight="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="10sp"
+                            android:text="Tap or Enter to enlarge" />
+
+                    </LinearLayout>
+
+                    <!-- Right Card — SociaBuzz Tip Jar -->
+                    <LinearLayout
+                        android:id="@+id/card_sociabuzz"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginLeft="4dp"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_setting_card"
+                        android:padding="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:text="SociaBuzz Tip Jar" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="@drawable/bg_sociabuzz_url_pill"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:paddingTop="2dp"
+                            android:paddingBottom="2dp"
+                            android:typeface="monospace"
+                            android:textColor="@color/accent_emerald_bright"
+                            android:textSize="11sp"
+                            android:text="sociabuzz.com/irfanae" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11sp"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Supports GoPay, OVO, DANA, ShopeePay, Credit Cards, and International payments." />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:minHeight="12dp" />
+
+                        <!-- Bottom CTA Button -->
+                        <Button
+                            android:id="@+id/btn_open_sociabuzz"
+                            android:layout_width="match_parent"
+                            android:layout_height="38dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_btn_sociabuzz"
+                            android:textColor="@color/bg_main"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:focusable="true"
+                            android:clickable="true"
+                            android:text="Open SociaBuzz ↗" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- TAB 5: VOLUME -->
+        <ScrollView
+            android:id="@+id/scroll_settings_volume"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Media Volume" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card_surface"
+                    android:gravity="center_horizontal"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingTop="18dp"
+                    android:paddingBottom="18dp">
+
+                    <ImageView
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@drawable/ic_volume"
+                        android:scaleType="fitCenter"
+                        android:alpha="0.88" />
+
+                    <TextView
+                        android:id="@+id/txt_settings_volume_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="30sp"
+                        android:textStyle="bold"
+                        android:text="100%" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:text="STREAM_MUSIC OUTPUT" />
+
+                    <SeekBar
+                        android:id="@+id/seekbar_settings_volume"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:minHeight="6dp"
+                        android:maxHeight="6dp"
+                        android:paddingLeft="8dp"
+                        android:paddingRight="8dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        android:progressDrawable="@drawable/seekbar_progress"
+                        android:thumb="@drawable/seekbar_thumb"
+                        android:thumbOffset="7dp"
+                        android:max="100"
+                        android:progress="100" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="0%"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="10sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="100%"
+                            android:textColor="@color/text_tertiary"
+                            android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Applies across all skins immediately."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+    </ViewFlipper>
+
+</LinearLayout>

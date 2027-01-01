@@ -1,0 +1,1551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/flipper_now_playing_style"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main">
+
+    <!-- ========================================================== -->
+    <!-- 1. DEFAULT MODE (Auxio-inspired Material You / M3 Tonal)   -->
+    <!-- ========================================================== -->
+    <!-- ========================================================== -->
+    <!-- 1. EDISOUND EMERALD NOW PLAYING -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_default_auxio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@color/bg_main"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="12dp">
+
+        <!-- Top Pull-down Handle Bar Indicator (Matching Web .player-handle) -->
+        <FrameLayout
+            android:id="@+id/btn_player_handle"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <View
+                android:layout_width="38dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_handle_bar" />
+        </FrameLayout>
+
+        <!-- Top Bar with Sleep Timer, Codec Pill + Audio Spec Subtitle, and Lyrics Toggle -->
+        <RelativeLayout
+            android:id="@+id/layout_player_top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="34dp"
+            android:paddingTop="1dp"
+            android:paddingBottom="2dp"
+            android:layout_marginBottom="0dp"
+            android:gravity="center_vertical">
+
+            <!-- Left: Sleep Timer Button (Minimalist Crescent Moon Icon) -->
+            <ImageButton
+                android:id="@+id/btn_sleep_timer"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_moon"
+                android:contentDescription="Sleep Timer" />
+
+            <!-- Hidden optional back button for backward compatibility -->
+            <ImageButton
+                android:id="@+id/btn_player_back"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <!-- Center: Codec Pill (OPUS) + Audio Spec Subtitle -->
+            <LinearLayout
+                android:id="@+id/layout_codec_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <LinearLayout
+                    android:id="@+id/layout_codec_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="18dp"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="@drawable/bg_codec_pill">
+
+                    <TextView
+                        android:id="@+id/txt_player_format_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/codec_pill_text"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold"
+                        android:text="OPUS" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txt_player_spec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/codec_spec_text"
+                    android:textSize="7.5sp"
+                    android:typeface="monospace"
+                    android:singleLine="true"
+                    android:text="OPUS • 48.0kHz • 16-BIT • 177kbps" />
+
+                <TextView
+                    android:id="@+id/txt_player_audio_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:text="[DIRECT]"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="6.5sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_pill_primary" />
+            </LinearLayout>
+
+            <!-- Right: Lyrics Toggle Button -->
+            <ImageButton
+                android:id="@+id/btn_player_lyrics"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_lyrics"
+                android:contentDescription="@string/lyrics" />
+
+        </RelativeLayout>
+
+        <Space
+            android:id="@+id/space_player_top"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.25" />
+
+        <!-- Hero Album Artwork (dynamically sized by viewport aspect ratio) -->
+        <FrameLayout
+            android:id="@+id/layout_hero_art_container"
+            android:layout_width="128dp"
+            android:layout_height="128dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:background="@drawable/bg_artwork_squircle">
+
+            <com.edisound.player.ui.widget.RoundedArtworkView
+                android:id="@+id/img_player_art"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_music" />
+        </FrameLayout>
+
+        <!-- Track Title, Artist, and EP/Album Badge -->
+        <LinearLayout
+            android:id="@+id/layout_player_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="2dp">
+
+            <TextView
+                android:id="@+id/txt_player_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:textColor="@color/text_primary"
+                android:textSize="15.5sp"
+                android:textStyle="bold"
+                android:text="Track Title" />
+
+            <TextView
+                android:id="@+id/txt_player_artist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="11.5sp"
+                android:text="Artist Name" />
+
+            <TextView
+                android:id="@+id/txt_player_album_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp"
+                android:background="@drawable/bg_album_badge"
+                android:textColor="@color/badge_text"
+                android:textSize="8sp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:text="EP15 • Acoustic Sessions EP" />
+        </LinearLayout>
+
+        <!-- Balanced flex spacing above the seekbar and around transport controls. -->
+        <Space
+            android:id="@+id/space_player_mid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.50" />
+
+        <!-- Progress Area: Seekbar with Exact Emerald Progress & Parallel Timestamps Underneath -->
+        <LinearLayout
+            android:id="@+id/layout_player_seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginLeft="6dp"
+            android:layout_marginRight="6dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp">
+
+            <SeekBar
+                android:id="@+id/seekbar_playback"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:maxHeight="3dp"
+                android:minHeight="3dp"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
+                android:progressDrawable="@drawable/seekbar_progress"
+                android:thumb="@drawable/seekbar_thumb"
+                android:thumbOffset="6dp" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingLeft="4dp"
+                android:paddingRight="4dp"
+                android:layout_marginTop="0dp">
+
+                <TextView
+                    android:id="@+id/txt_current_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="8sp"
+                    android:typeface="monospace"
+                    android:text="@string/time_zero" />
+
+                <TextView
+                    android:id="@+id/txt_total_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:textColor="@color/text_muted"
+                    android:textSize="8sp"
+                    android:typeface="monospace"
+                    android:text="@string/time_zero" />
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/space_player_seek"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.25" />
+
+        <!-- Main Playback Controls Bar with Circular Emerald Play Button -->
+        <LinearLayout
+            android:id="@+id/layout_transport_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="46dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp">
+
+            <!-- Shuffle Button -->
+            <ImageButton
+                android:id="@+id/btn_shuffle"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_shuffle"
+                android:contentDescription="@string/shuffle" />
+
+            <!-- Previous Button -->
+            <ImageButton
+                android:id="@+id/btn_prev"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_prev"
+                android:contentDescription="@string/previous" />
+
+            <!-- Emerald play/pause circle using the shared bright accent token. -->
+            <FrameLayout
+                android:id="@+id/container_play_pause"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:background="@drawable/bg_play_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/btn_play_pause"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_play_dark"
+                    android:contentDescription="@string/play" />
+            </FrameLayout>
+
+            <!-- Next Button -->
+            <ImageButton
+                android:id="@+id/btn_next"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_next"
+                android:contentDescription="@string/next" />
+
+            <!-- Repeat Button -->
+            <ImageButton
+                android:id="@+id/btn_repeat"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginLeft="4dp"
+                android:layout_marginRight="4dp"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_repeat"
+                android:contentDescription="@string/repeat" />
+
+        </LinearLayout>
+
+        <Space
+            android:id="@+id/space_player_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.20" />
+
+        <!-- Quick Actions Row floats directly on the main background. -->
+        <LinearLayout
+            android:id="@+id/layout_bottom_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="0dp"
+            android:layout_marginBottom="0dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp">
+
+            <!-- 1. Favorite -->
+            <LinearLayout
+                android:id="@+id/btn_quick_fav"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
+
+                <ImageView
+                    android:id="@+id/img_quick_fav"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_fav" />
+
+                <TextView
+                    android:id="@+id/txt_quick_fav"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/color_quick_action_text"
+                    android:textSize="8sp"
+                    android:text="Favorite" />
+            </LinearLayout>
+
+            <!-- 2. Lyrics -->
+            <LinearLayout
+                android:id="@+id/btn_quick_lyrics"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
+
+                <ImageView
+                    android:id="@+id/img_quick_lyrics"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_lyrics_nav" />
+
+                <TextView
+                    android:id="@+id/txt_quick_lyrics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/color_quick_action_text"
+                    android:textSize="8sp"
+                    android:text="Lyrics" />
+            </LinearLayout>
+
+            <!-- 4. Playlist -->
+            <LinearLayout
+                android:id="@+id/btn_quick_library"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
+
+                <ImageView
+                    android:id="@+id/img_quick_library"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_playlist" />
+
+                <TextView
+                    android:id="@+id/txt_quick_library"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/color_quick_action_text"
+                    android:textSize="8sp"
+                    android:text="Playlist" />
+            </LinearLayout>
+
+            <!-- 5. Queue -->
+            <LinearLayout
+                android:id="@+id/btn_quick_retro"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp">
+
+                <ImageView
+                    android:id="@+id/img_quick_retro"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_queue" />
+
+                <TextView
+                    android:id="@+id/txt_quick_retro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/color_quick_action_text"
+                    android:textSize="8sp"
+                    android:text="Queue" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- 2. EDISOUND RETRO DECK MODE -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_retro_deck"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="@color/retro_deck_bg"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp">
+
+        <!-- Retro Deck Top Bar (26dp) -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:gravity="center_vertical">
+
+            <ImageButton
+                android:id="@+id/btn_retro_back"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_retro_control_btn"
+                android:src="@drawable/ic_back"
+                android:contentDescription="@string/back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:id="@+id/txt_retro_header"
+                android:textColor="@color/accent_emerald_bright"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[ DIGITAL AUDIO DECK ]" />
+
+            <ImageButton
+                android:id="@+id/btn_retro_settings"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="10dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_retro_control_btn"
+                android:src="@drawable/ic_settings"
+                android:contentDescription="@string/settings" />
+        </RelativeLayout>
+
+        <!-- Top Panel: Phosphor Green LCD Screen (85dp) -->
+        <LinearLayout
+            android:id="@+id/layout_retro_lcd"
+            android:layout_width="match_parent"
+            android:layout_height="85dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_retro_lcd"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="3dp">
+
+            <!-- LCD Status & Chip Spec Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txt_retro_play_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="9sp"
+                    android:typeface="monospace"
+                    android:text="● PLAYING [CH 1/2]" />
+
+                <TextView
+                    android:id="@+id/txt_retro_chip_spec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="8sp"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:text="OPUS / 48.0kHz • 16-BIT • 170kbps" />
+            </LinearLayout>
+
+            <!-- LCD Track Title (Marquee) -->
+            <TextView
+                android:id="@+id/txt_retro_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:textColor="@color/accent_emerald_bright"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="TRACK TITLE" />
+
+            <!-- LCD Artist Name -->
+            <TextView
+                android:id="@+id/txt_retro_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:textColor="@color/accent_emerald"
+                android:textSize="9sp"
+                android:typeface="monospace"
+                android:text="ARTIST: ARTIST NAME" />
+
+            <!-- LCD Progress & Time Row: Large Digital Time -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/txt_retro_digital_clock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:text="0:00" />
+
+                <TextView
+                    android:id="@+id/txt_retro_time"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="6dp"
+                    android:textColor="@color/text_muted"
+                    android:textSize="10sp"
+                    android:typeface="monospace"
+                    android:text="/ 0:00" />
+
+                <TextView
+                    android:id="@+id/txt_retro_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_retro_control_btn"
+                    android:paddingLeft="5dp"
+                    android:paddingRight="5dp"
+                    android:paddingTop="1dp"
+                    android:paddingBottom="1dp"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="8sp"
+                    android:typeface="monospace"
+                    android:textStyle="bold"
+                    android:text="[OPUS 48k]" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Middle Section: Queue & Lyrics Frame Panel (135dp) -->
+        <LinearLayout
+            android:id="@+id/layout_retro_frame"
+            android:layout_width="match_parent"
+            android:layout_height="135dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_retro_card"
+            android:padding="4dp"
+            android:layout_marginBottom="3dp">
+
+            <!-- Tab Header: [ QUEUE ] | [ LYRICS ] -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="22dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="3dp">
+
+                <TextView
+                    android:id="@+id/tab_retro_queue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="@drawable/bg_retro_tab_active"
+                    android:textColor="@color/accent_emerald_bright"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:text="[ QUEUE ]" />
+
+                <TextView
+                    android:id="@+id/tab_retro_lyrics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:layout_marginLeft="4dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="@drawable/bg_retro_tab_inactive"
+                    android:textColor="@color/text_muted"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:typeface="monospace"
+                    android:text="[ LYRICS ]" />
+
+                <TextView
+                    android:id="@+id/txt_retro_tab_info"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="right"
+                    android:textColor="@color/text_muted"
+                    android:textSize="8sp"
+                    android:typeface="monospace"
+                    android:text="EDISOUND DAP" />
+            </LinearLayout>
+
+            <!-- ViewFlipper for Queue List and Lyrics List -->
+            <ViewFlipper
+                android:id="@+id/flipper_retro_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- 0. Queue List -->
+                <ListView
+                    android:id="@+id/list_retro_queue"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:divider="@null"
+                    android:dividerHeight="1px"
+                    android:listSelector="@android:color/transparent"
+                    android:scrollbars="none"
+                    android:scrollingCache="false"
+                    android:animationCache="false"
+                    android:fadingEdge="none"
+                    android:overScrollMode="never"
+                    android:smoothScrollbar="false" />
+
+                <!-- 1. Synced Lyrics List -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ListView
+                        android:id="@+id/list_retro_lyrics"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:divider="@null"
+                        android:dividerHeight="1px"
+                        android:listSelector="@android:color/transparent"
+                        android:scrollbars="none"
+                        android:scrollingCache="false"
+                        android:animationCache="false"
+                        android:fadingEdge="none"
+                        android:overScrollMode="never"
+                        android:smoothScrollbar="false" />
+
+                    <TextView
+                        android:id="@+id/txt_retro_no_lyrics"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textColor="@color/text_muted"
+                        android:textSize="10sp"
+                        android:typeface="monospace"
+                        android:text="&gt; NO SYNCED LYRICS (.lrc)\n&gt; Waiting for stream data..."
+                        android:visibility="gone" />
+                </FrameLayout>
+
+            </ViewFlipper>
+
+        </LinearLayout>
+
+        <!-- Bottom Seekbar (14dp) -->
+        <SeekBar
+            android:id="@+id/seekbar_retro"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:maxHeight="3dp"
+            android:minHeight="3dp"
+            android:progressDrawable="@drawable/seekbar_retro_progress"
+            android:thumb="@drawable/thumb_retro_square"
+            android:thumbOffset="4dp" />
+
+        <!-- Bottom Controls Row 1: Prev, Play/Pause, Next (36dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="1dp">
+
+            <ImageButton
+                android:id="@+id/btn_retro_prev"
+                android:layout_width="44dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_retro_control_btn"
+                android:src="@drawable/ic_prev"
+                android:contentDescription="@string/previous" />
+
+            <ImageButton
+                android:id="@+id/btn_retro_play_pause"
+                android:layout_width="56dp"
+                android:layout_height="34dp"
+                android:layout_marginLeft="14dp"
+                android:layout_marginRight="14dp"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_retro_control_btn"
+                android:src="@drawable/ic_play_white"
+                android:contentDescription="@string/play" />
+
+            <ImageButton
+                android:id="@+id/btn_retro_next"
+                android:layout_width="44dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_retro_control_btn"
+                android:src="@drawable/ic_next"
+                android:contentDescription="@string/next" />
+        </LinearLayout>
+
+        <!-- Bottom Controls Row 2: Features [SHUF] [REP] [EQ] [PL] (28dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="2dp">
+
+            <TextView
+                android:id="@+id/btn_retro_shuf"
+                android:layout_width="48dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:background="@drawable/bg_retro_feature_btn"
+                android:textColor="@color/text_muted"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="SHUF" />
+
+            <TextView
+                android:id="@+id/btn_retro_rep"
+                android:layout_width="48dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_retro_feature_btn"
+                android:textColor="@color/text_muted"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="REP" />
+
+            <TextView
+                android:id="@+id/btn_retro_pl"
+                android:layout_width="44dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_retro_feature_btn"
+                android:textColor="@color/accent_emerald_bright"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="PL" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- 3. TURNTABLE AIR SKIN (Neo-Analog Light Mode Vinyl)        -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_turntable_air"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@color/turntable_bg"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp">
+
+        <!-- Top Header Bar (28dp) -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:gravity="center_vertical">
+
+            <ImageButton
+                android:id="@+id/btn_turntable_back"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_back"
+                android:contentDescription="Back" />
+
+            <TextView
+                android:id="@+id/txt_turntable_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:textColor="@color/turntable_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:text="Turntable Air" />
+
+            <ImageButton
+                android:id="@+id/btn_turntable_settings"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_settings"
+                android:contentDescription="Settings" />
+        </RelativeLayout>
+
+        <!-- Vinyl Platter Stage (140dp) -->
+        <FrameLayout
+            android:id="@+id/frame_turntable_platter"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp">
+
+            <!-- Vinyl Platter Base (Grooved circular disc) -->
+            <View
+                android:id="@+id/view_turntable_platter_bg"
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_turntable_platter" />
+
+            <!-- Rotating Center Album Artwork -->
+            <com.edisound.player.ui.widget.RoundedArtworkView
+                android:id="@+id/img_turntable_art"
+                android:layout_width="104dp"
+                android:layout_height="104dp"
+                android:layout_gravity="center"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_cover_placeholder" />
+
+            <!-- Spindle Hole Center Dot -->
+            <View
+                android:id="@+id/view_turntable_spindle"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_turntable_spindle" />
+
+            <!-- Subtle Tonearm Indicator -->
+            <View
+                android:id="@+id/view_turntable_tonearm"
+                android:layout_width="18dp"
+                android:layout_height="56dp"
+                android:layout_gravity="right|top"
+                android:layout_marginTop="6dp"
+                android:layout_marginRight="4dp"
+                android:background="@drawable/bg_handle_bar" />
+        </FrameLayout>
+
+        <!-- Live Lyric Preview Line & Codec Pill (22dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
+
+            <TextView
+                android:id="@+id/txt_turntable_lyric"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/turntable_accent_green"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:text="♪ Turntable Air Ready" />
+
+            <TextView
+                android:id="@+id/txt_turntable_codec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_turntable_pill"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp"
+                android:textColor="@color/turntable_text_secondary"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:text="OPUS • 48.0kHz" />
+        </LinearLayout>
+
+        <!-- Track Title & Artist (30dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp">
+
+            <TextView
+                android:id="@+id/txt_turntable_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/turntable_text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Track Title" />
+
+            <TextView
+                android:id="@+id/txt_turntable_artist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/turntable_text_secondary"
+                android:textSize="11sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Artist Name" />
+        </LinearLayout>
+
+        <!-- Progress Bar & Timestamps (26dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
+
+            <SeekBar
+                android:id="@+id/seekbar_turntable"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:maxHeight="3dp"
+                android:progressDrawable="@drawable/seekbar_turntable_progress"
+                android:thumb="@drawable/seekbar_thumb"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp" />
+
+            <TextView
+                android:id="@+id/txt_turntable_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/turntable_text_secondary"
+                android:textSize="10sp"
+                android:typeface="monospace"
+                android:text="00:00 / 00:00" />
+        </LinearLayout>
+
+        <!-- Transport Controls (44dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Shuffle -->
+            <ImageButton
+                android:id="@+id/btn_turntable_shuf"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginRight="10dp"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_shuffle"
+                android:contentDescription="Shuffle" />
+
+            <!-- Prev -->
+            <ImageButton
+                android:id="@+id/btn_turntable_prev"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginRight="12dp"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_prev"
+                android:contentDescription="Previous" />
+
+            <!-- Solid Play / Pause Circle (44dp) -->
+            <FrameLayout
+                android:id="@+id/btn_turntable_play_pause"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_turntable_play_btn"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/img_turntable_play_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_play_white"
+                    android:contentDescription="Play/Pause" />
+            </FrameLayout>
+
+            <!-- Next -->
+            <ImageButton
+                android:id="@+id/btn_turntable_next"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="12dp"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_next"
+                android:contentDescription="Next" />
+
+            <!-- Repeat -->
+            <ImageButton
+                android:id="@+id/btn_turntable_rep"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginLeft="10dp"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_repeat"
+                android:contentDescription="Repeat" />
+        </LinearLayout>
+
+        <!-- Bottom Quick Action Row (26dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="2dp">
+
+            <ImageButton
+                android:id="@+id/btn_turntable_fav"
+                android:layout_width="30dp"
+                android:layout_height="24dp"
+                android:layout_marginRight="8dp"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_fav"
+                android:contentDescription="Favorite" />
+
+            <ImageButton
+                android:id="@+id/btn_turntable_lyrics"
+                android:layout_width="30dp"
+                android:layout_height="24dp"
+                android:layout_marginRight="8dp"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_lyrics"
+                android:contentDescription="Lyrics" />
+
+            <ImageButton
+                android:id="@+id/btn_turntable_pl"
+                android:layout_width="30dp"
+                android:layout_height="24dp"
+                android:layout_marginRight="8dp"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_playlist"
+                android:contentDescription="Add to Playlist" />
+
+            <ImageButton
+                android:id="@+id/btn_turntable_queue"
+                android:layout_width="30dp"
+                android:layout_height="24dp"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_turntable_pill"
+                android:src="@drawable/ic_queue"
+                android:contentDescription="Queue" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- 4. ZUNE 3D SKIN (Metro Panorama & Cyan Stage)             -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_zune_3d"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@color/zune_bg"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp">
+
+        <!-- Top Metro Panorama Header (28dp) -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:gravity="center_vertical">
+
+            <ImageButton
+                android:id="@+id/btn_zune_back"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentLeft="true"
+                android:layout_centerVertical="true"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:src="@drawable/ic_back"
+                android:contentDescription="Back" />
+
+            <!-- Panorama Tabs Text -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tab_zune_music"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/zune_cyan"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:text="music" />
+
+                <TextView
+                    android:id="@+id/tab_zune_now_playing"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textColor="@color/zune_text_secondary"
+                    android:textSize="12sp"
+                    android:text="now playing" />
+
+                <TextView
+                    android:id="@+id/tab_zune_playlists"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:textColor="@color/zune_text_secondary"
+                    android:textSize="12sp"
+                    android:text="playlists" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_zune_settings"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:src="@drawable/ic_settings"
+                android:contentDescription="Settings" />
+        </RelativeLayout>
+
+        <!-- 3D Card Artwork Frame (138dp) -->
+        <FrameLayout
+            android:id="@+id/frame_zune_art"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_zune_art_frame">
+
+            <com.edisound.player.ui.widget.RoundedArtworkView
+                android:id="@+id/img_zune_art"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_cover_placeholder" />
+
+            <!-- Cyan Spec Pill -->
+            <TextView
+                android:id="@+id/txt_zune_chip_spec"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right|bottom"
+                android:layout_margin="4dp"
+                android:background="@drawable/bg_zune_feature_btn_active"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp"
+                android:textColor="@color/zune_cyan"
+                android:textSize="8sp"
+                android:textStyle="bold"
+                android:text="ZUNE 3D • HI-RES" />
+        </FrameLayout>
+
+        <!-- Track Title & Artist (32dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
+
+            <TextView
+                android:id="@+id/txt_zune_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zune_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Track Title" />
+
+            <TextView
+                android:id="@+id/txt_zune_artist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zune_cyan"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:text="Artist Name" />
+        </LinearLayout>
+
+        <!-- Cyan Progress Bar & Digital Timestamps (26dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingLeft="6dp"
+            android:paddingRight="6dp">
+
+            <SeekBar
+                android:id="@+id/seekbar_zune"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:maxHeight="3dp"
+                android:progressDrawable="@drawable/seekbar_zune_progress"
+                android:thumb="@drawable/seekbar_thumb"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp" />
+
+            <TextView
+                android:id="@+id/txt_zune_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/zune_cyan"
+                android:textSize="10sp"
+                android:typeface="monospace"
+                android:text="00:00 / 00:00" />
+        </LinearLayout>
+
+        <!-- Transport Controls (44dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Shuffle Button -->
+            <TextView
+                android:id="@+id/btn_zune_shuf"
+                android:layout_width="38dp"
+                android:layout_height="26dp"
+                android:layout_marginRight="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[SHUF]" />
+
+            <!-- Prev -->
+            <ImageButton
+                android:id="@+id/btn_zune_prev"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginRight="10dp"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:src="@drawable/ic_prev"
+                android:contentDescription="Previous" />
+
+            <!-- Cyan Play / Pause Circle (44dp) -->
+            <FrameLayout
+                android:id="@+id/btn_zune_play_pause"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_zune_play_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/img_zune_play_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_play_dark"
+                    android:contentDescription="Play/Pause" />
+            </FrameLayout>
+
+            <!-- Next -->
+            <ImageButton
+                android:id="@+id/btn_zune_next"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="10dp"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:src="@drawable/ic_next"
+                android:contentDescription="Next" />
+
+            <!-- Repeat Button -->
+            <TextView
+                android:id="@+id/btn_zune_rep"
+                android:layout_width="38dp"
+                android:layout_height="26dp"
+                android:layout_marginLeft="8dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[REP]" />
+        </LinearLayout>
+
+        <!-- Bottom Action Row (26dp) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="2dp">
+
+            <TextView
+                android:id="@+id/btn_zune_fav"
+                android:layout_width="44dp"
+                android:layout_height="24dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[♥]" />
+
+            <TextView
+                android:id="@+id/btn_zune_lyrics"
+                android:layout_width="44dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[LRC]" />
+
+            <TextView
+                android:id="@+id/btn_zune_pl"
+                android:layout_width="44dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[PL]" />
+
+            <TextView
+                android:id="@+id/btn_zune_queue"
+                android:layout_width="44dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="6dp"
+                android:gravity="center"
+                android:background="@drawable/bg_zune_feature_btn"
+                android:textColor="@color/zune_cyan"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:typeface="monospace"
+                android:text="[Q]" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ViewFlipper>

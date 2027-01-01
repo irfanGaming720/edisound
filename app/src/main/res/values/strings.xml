@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_mode_direct">DIRECT</string>
+    <string name="app_name">EdiSound</string>
+    <string name="service_description">EdiSound Offline Audio Playback Engine</string>
+    
+    <!-- Navigation / Tabs -->
+    <string name="tab_tracks">Tracks</string>
+    <string name="tab_albums">Albums</string>
+    <string name="tab_folders">Folders</string>
+    
+    <!-- Player Controls -->
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="repeat">Repeat</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="back">Back</string>
+    <string name="search">Search</string>
+    <string name="rescan">Rescan Storage</string>
+    <string name="settings">Settings</string>
+    
+    <!-- Placeholders -->
+    <string name="unknown_title">Unknown Title</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="unknown_album">Unknown Album</string>
+    <string name="no_tracks_found">No audio tracks found</string>
+    <string name="scanning_storage">Scanning storage for MP3, FLAC, and OPUS...</string>
+    <string name="time_zero">0:00</string>
+    
+    <!-- Lyrics -->
+    <string name="lyrics_title">Synced Lyrics</string>
+    <string name="no_lyrics">Lyrics not found</string>
+    <string name="tap_to_seek">Tap any line to jump to that moment</string>
+    
+    <!-- Playback notification -->
+    <string name="notification_playing">Now Playing</string>
+</resources>

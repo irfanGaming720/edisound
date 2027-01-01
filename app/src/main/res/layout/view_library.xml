@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_main">
+
+    <!-- ========================================================== -->
+    <!-- 1. EdiSound top action and header bar -->
+    <!-- ========================================================== -->
+    <RelativeLayout
+        android:id="@+id/layout_library_header"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:gravity="center_vertical"
+        android:paddingLeft="14dp"
+        android:paddingRight="4dp"
+        android:background="@color/bg_surface"
+        android:layout_alignParentTop="true">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_alignParentLeft="true"
+            android:layout_centerVertical="true">
+
+            <TextView
+                android:id="@+id/txt_app_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="@color/text_primary"
+                android:textSize="17.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_track_count_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_tertiary"
+                android:textSize="11sp"
+                android:text="0 songs" />
+        </LinearLayout>
+
+        <!-- Right Header Actions: Search, Refresh, Settings -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true">
+
+            <!-- Search Toggle Button -->
+            <ImageButton
+                android:id="@+id/btn_search_toggle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_search"
+                android:contentDescription="@string/search" />
+
+            <!-- Rescan / Refresh Button -->
+            <ImageButton
+                android:id="@+id/btn_rescan"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="0dp"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_refresh"
+                android:contentDescription="@string/rescan" />
+
+            <!-- Settings Button (Primary access to Settings) -->
+            <ImageButton
+                android:id="@+id/btn_settings"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginLeft="0dp"
+                android:padding="11dp"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:background="@drawable/bg_pill_control"
+                android:src="@drawable/ic_settings"
+                android:contentDescription="Settings" />
+        </LinearLayout>
+
+    </RelativeLayout>
+
+    <!-- Search Input Bar (Toggled on/off) -->
+    <LinearLayout
+        android:id="@+id/layout_search_bar"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_below="@id/layout_library_header"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="6dp"
+        android:background="@drawable/bg_search_sonic"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_search" />
+
+        <EditText
+            android:id="@+id/edit_search"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="4dp"
+            android:background="@android:color/transparent"
+            android:hint="Search your library..."
+            android:textColorHint="@color/text_tertiary"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp"
+            android:singleLine="true"
+            android:imeOptions="actionSearch" />
+
+        <ImageButton
+            android:id="@+id/btn_close_search"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:padding="5dp"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:background="@drawable/bg_pill_control"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/back" />
+
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- 2. Content Views Flipper (Tabs: Home / Playlists / Songs)  -->
+    <!-- ========================================================== -->
+    <ViewFlipper
+        android:id="@+id/flipper_library_tabs"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layout_search_bar"
+        android:layout_above="@+id/layout_miniplayer">
+
+        <!-- ====================================================== -->
+        <!-- TAB 0: HOME DASHBOARD (RECENT PLAYS & SUGGESTED)       -->
+        <!-- ====================================================== -->
+        <ListView
+            android:id="@+id/tab_view_home"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/bg_main"
+            android:cacheColorHint="@android:color/transparent"
+            android:clipToPadding="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:fadingEdge="none"
+            android:footerDividersEnabled="false"
+            android:overScrollMode="never"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="none" />
+
+        <!-- ====================================================== -->
+        <!-- TAB 1: SMART PLAYLISTS / FORMATS GRID (FROM REFERENCE) -->
+        <!-- ====================================================== -->
+        <ScrollView
+            android:id="@+id/tab_view_playlists"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fadingEdge="none"
+            android:overScrollMode="never"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Smart Playlists"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Automatic categorization by audio codec"
+                    android:textColor="@color/text_tertiary"
+                    android:textSize="10sp" />
+
+                <LinearLayout android:id="@+id/card_format_favorites" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginBottom="7dp" android:orientation="vertical" android:gravity="center_vertical" android:paddingLeft="10dp" android:paddingRight="10dp" android:background="@drawable/bg_format_card" android:clickable="true" android:focusable="true">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="♥  Favorites" android:textColor="@color/accent_emerald_bright" android:textSize="12sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/txt_count_favorites" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0 tracks" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/card_format_opus" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".opus" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_opus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ogg Opus audio" android:textColor="@color/accent_primary" android:textSize="9sp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/card_format_mp3" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".mp3" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_mp3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MPEG audio" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/card_format_flac" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".flac" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_flac" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lossless audio" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/card_format_all" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".aac / .m4a" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_all" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AAC audio" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout android:id="@+id/card_format_wav" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".wav" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_wav" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Uncompressed audio" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/card_format_ogg" style="@style/FormatGridCard">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text=".ogg" android:textColor="@color/text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txt_count_ogg" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ogg Vorbis audio" android:textColor="@color/text_secondary" android:textSize="9sp" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="Your Playlists"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_no_custom_playlists"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="No custom playlists yet"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp" />
+
+                <LinearLayout
+                    android:id="@+id/container_custom_playlists"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_format_card"
+                    android:padding="8dp">
+                    <Button
+                        android:id="@+id/btn_create_playlist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/bg_pill_primary"
+                        android:text="+ Create playlist"
+                        android:textColor="@color/on_accent_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+        <!-- TAB 2: SONGS & LIBRARY LIST (CLEAN, NO FILTER CHIPS)   -->
+        <!-- ====================================================== -->
+        <RelativeLayout
+            android:id="@+id/tab_view_songs"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Direct Track List (Full vertical area for Q10) -->
+            <ListView
+                android:id="@+id/list_tracks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:divider="@color/divider_line"
+                android:dividerHeight="1px"
+                android:scrollingCache="false"
+                android:animationCache="false"
+                android:fadingEdge="none"
+                android:overScrollMode="never"
+                android:smoothScrollbar="false"
+                android:fastScrollEnabled="true" />
+
+            <!-- Empty State -->
+            <LinearLayout
+                android:id="@+id/layout_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:src="@drawable/ic_music" />
+
+                <TextView
+                    android:id="@+id/txt_empty_msg"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    android:text="@string/no_tracks_found" />
+
+                <Button
+                    android:id="@+id/btn_empty_scan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="10dp"
+                    android:paddingLeft="14dp"
+                    android:paddingRight="14dp"
+                    android:background="@drawable/bg_pill_primary"
+                    android:textColor="@color/on_accent_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:text="@string/rescan" />
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </ViewFlipper>
+
+    <!-- ========================================================== -->
+    <!-- 3. Floating Mini Player Bar (Docked above Bottom Nav)      -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_miniplayer"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_above="@+id/layout_bottom_nav"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingLeft="10dp"
+        android:paddingRight="12dp"
+        android:background="@drawable/bg_miniplayer_sonic"
+        android:visibility="gone">
+
+        <!-- Mini Art Thumbnail -->
+        <FrameLayout
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_artwork_squircle">
+
+            <ImageView
+                android:id="@+id/img_mini_art"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_music" />
+        </FrameLayout>
+
+        <!-- Mini Title & Artist with Spec badge -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="6dp">
+
+            <TextView
+                android:id="@+id/txt_mini_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:text="Song Title" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/txt_mini_artist"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="10sp"
+                    android:text="Artist Name" />
+
+                <TextView
+                    android:id="@+id/txt_mini_spec"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:textColor="@color/accent_primary"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:text="• Hi-Res" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Mini Play/Pause Circular Emerald Button -->
+        <FrameLayout
+            android:id="@+id/container_mini_play_pause"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_play_circle"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/btn_mini_play_pause"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_dark"
+                android:contentDescription="@string/play" />
+        </FrameLayout>
+
+        <!-- Mini Next Button -->
+        <ImageButton
+            android:id="@+id/btn_mini_next"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginLeft="6dp"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:background="@drawable/bg_pill_control"
+            android:src="@drawable/ic_next"
+            android:contentDescription="@string/next" />
+
+    </LinearLayout>
+
+    <!-- ========================================================== -->
+    <!-- 4. Bottom Navigation Bar (Home / Playlists / Songs)        -->
+    <!-- ========================================================== -->
+    <LinearLayout
+        android:id="@+id/layout_bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_bottom_nav"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <!-- Tab 0: Home -->
+        <LinearLayout
+            android:id="@+id/nav_tab_home"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_bottom_nav_pill"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/img_nav_home"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_nav_home" />
+
+            <TextView
+                android:id="@+id/txt_nav_home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="Home"
+                android:textColor="@color/accent_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tab 1: Playlists -->
+        <LinearLayout
+            android:id="@+id/nav_tab_playlists"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_bottom_nav_pill"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/img_nav_playlists"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_nav_playlists" />
+
+            <TextView
+                android:id="@+id/txt_nav_playlists"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="Playlists"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Tab 2: Songs -->
+        <LinearLayout
+            android:id="@+id/nav_tab_songs"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_bottom_nav_pill"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/img_nav_songs"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_nav_songs" />
+
+            <TextView
+                android:id="@+id/txt_nav_songs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="Songs"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

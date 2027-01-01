@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Exact EdiSound charcoal and emerald palette -->
+    <color name="bg_main">#0E110F</color>
+    <color name="bg_surface">#161A17</color>
+    <color name="bg_card">#1C221E</color>
+    <color name="bg_card_stroke">#29332C</color>
+
+    <color name="accent_emerald">#58C27D</color>
+    <color name="accent_emerald_bright">#74D78A</color>
+    <color name="accent_emerald_glow">#1F3A27</color>
+
+    <color name="text_primary">#F3F5F3</color>
+    <color name="text_secondary">#8C968E</color>
+    <color name="text_muted">#556057</color>
+
+    <color name="codec_pill_bg">#212823</color>
+    <color name="seekbar_track_bg">#2A332C</color>
+    <color name="bottom_bar_bg">#121613</color>
+    <color name="bottom_nav_active_bg">#24382A</color>
+
+    <!-- Semantic compatibility names still referenced by existing screens/widgets. -->
+    <color name="bg_screen">@color/bg_main</color>
+    <color name="bg_stage">@color/bg_main</color>
+    <color name="bg_surface_card">@color/bg_card</color>
+    <color name="bg_surface_miniplayer">@color/bottom_bar_bg</color>
+    <color name="bg_surface_setting">@color/bg_card</color>
+    <color name="bg_surface_variant">@color/bg_surface</color>
+    <color name="bg_surface_elevated">@color/bg_card</color>
+    <color name="accent_primary">@color/accent_emerald_bright</color>
+    <color name="accent_secondary">@color/accent_emerald</color>
+    <color name="on_accent_primary">@color/bg_main</color>
+    <color name="on_accent_secondary">@color/bg_main</color>
+    <color name="accent_primary_pressed">@color/accent_emerald</color>
+    <color name="accent_primary_dim">@color/accent_emerald_glow</color>
+    <color name="accent_active_bottom">@color/accent_emerald_bright</color>
+    <color name="accent_container">@color/accent_emerald_glow</color>
+    <color name="on_accent_container">@color/text_primary</color>
+    <color name="codec_pill_text">@color/accent_emerald_bright</color>
+    <color name="codec_spec_text">@color/text_muted</color>
+    <color name="badge_bg">@color/bg_surface</color>
+    <color name="badge_text">@color/text_secondary</color>
+    <color name="drag_handle">@color/text_muted</color>
+    <color name="text_tertiary">@color/text_muted</color>
+    <color name="icon_muted_transport">@color/text_secondary</color>
+    <color name="icon_muted_bottom">@color/text_secondary</color>
+    <color name="icon_active_bottom">@color/accent_emerald_bright</color>
+    <color name="divider_line">@color/bg_card_stroke</color>
+    <color name="pill_ripple">@color/accent_emerald_glow</color>
+    <color name="card_stroke">@color/bg_card_stroke</color>
+    <color name="card_stroke_subtle">@color/bg_card_stroke</color>
+    <color name="lyric_active">@color/accent_emerald_bright</color>
+    <color name="lyric_inactive">#4E5950</color>
+    <color name="seekbar_track">@color/seekbar_track_bg</color>
+    <color name="seekbar_progress">@color/accent_emerald_bright</color>
+    <color name="seekbar_thumb">@color/accent_emerald_bright</color>
+    <color name="art_fallback_start">@color/bg_card</color>
+    <color name="art_fallback_end">@color/bg_surface</color>
+
+    <!-- Theme variants use the same explicitly requested palette. -->
+    <color name="bg_amoled_screen">@color/bg_main</color>
+    <color name="bg_amoled_surface">@color/bg_surface</color>
+    <color name="bg_amoled_surface_variant">@color/bg_card</color>
+    <color name="text_amoled_primary">@color/text_primary</color>
+    <color name="text_amoled_secondary">@color/text_secondary</color>
+    <color name="bg_light_screen">@color/bg_main</color>
+    <color name="bg_light_surface">@color/bg_surface</color>
+    <color name="bg_light_surface_variant">@color/bg_card</color>
+    <color name="accent_light_primary">@color/accent_emerald_bright</color>
+    <color name="on_accent_light_primary">@color/bg_main</color>
+    <color name="text_light_primary">@color/text_primary</color>
+    <color name="text_light_secondary">@color/text_secondary</color>
+
+    <!-- Retro layout compatibility names, recolored to the same emerald palette. -->
+    <color name="retro_deck_bg">@color/bg_main</color>
+    <color name="retro_lcd_bg">@color/bg_surface</color>
+    <color name="retro_lcd_border">@color/bg_card_stroke</color>
+    <color name="retro_phosphor_green">@color/accent_emerald_bright</color>
+    <color name="retro_phosphor_green_dim">@color/accent_emerald</color>
+    <color name="retro_button_bg">@color/bg_card</color>
+    <color name="retro_button_border">@color/bg_card_stroke</color>
+
+    <color name="color_error">#E05D5D</color>
+    <color name="danger">#E05D5D</color>
+
+    <!-- Turntable Air Skin Palette -->
+    <color name="turntable_bg">#F8FAFC</color>
+    <color name="turntable_card">#FFFFFF</color>
+    <color name="turntable_card_stroke">#E2E8F0</color>
+    <color name="turntable_text_primary">#0F172A</color>
+    <color name="turntable_text_secondary">#64748B</color>
+    <color name="turntable_accent_green">#16A34A</color>
+    <color name="turntable_accent_rose">#F43F5E</color>
+    <color name="turntable_platter_vinyl">#1E293B</color>
+    <color name="turntable_spindle">#CBD5E1</color>
+
+    <!-- Zune 3D Skin Palette -->
+    <color name="zune_bg">#060807</color>
+    <color name="zune_cyan">#00F0FF</color>
+    <color name="zune_cyan_dim">#0099AA</color>
+    <color name="zune_card_bg">#121513</color>
+    <color name="zune_card_stroke">#1F2621</color>
+    <color name="zune_text_primary">#FFFFFF</color>
+    <color name="zune_text_secondary">#888888</color>
+    <color name="zune_pink_accent">#FF2A6D</color>
+    <color name="zune_pink_glow">#40FF2A6D</color>
+    <color name="zune_header_inactive">#55FFFFFF</color>
+    <color name="zune_scrim_overlay">#C70A0A0E</color>
+</resources>

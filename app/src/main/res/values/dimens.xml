@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen-Specific Dimensions for BlackBerry Q10 (720x720 px = 360x360 dp) -->
+    
+    <!-- Header / Action bar -->
+    <dimen name="header_height">44dp</dimen>
+    <dimen name="header_btn_size">34dp</dimen>
+    <dimen name="header_icon_size">18dp</dimen>
+    
+    <!-- Now Playing Screen Constraints (Must fit inside 335dp visible height) -->
+    <dimen name="now_playing_art_size">148dp</dimen>
+    <dimen name="now_playing_art_corners">18dp</dimen>
+    <dimen name="now_playing_title_size">15sp</dimen>
+    <dimen name="now_playing_artist_size">12sp</dimen>
+    <dimen name="now_playing_time_size">10sp</dimen>
+    <dimen name="now_playing_control_btn_size">38dp</dimen>
+    <dimen name="now_playing_play_pill_width">68dp</dimen>
+    <dimen name="now_playing_play_pill_height">42dp</dimen>
+    <dimen name="now_playing_icon_size">20dp</dimen>
+    <dimen name="now_playing_play_icon_size">24dp</dimen>
+    
+    <!-- Floating Mini Player -->
+    <dimen name="miniplayer_height">52dp</dimen>
+    <dimen name="miniplayer_corners">24dp</dimen>
+    <dimen name="miniplayer_art_size">38dp</dimen>
+    <dimen name="miniplayer_art_corners">10dp</dimen>
+    <dimen name="miniplayer_margin_horiz">10dp</dimen>
+    <dimen name="miniplayer_margin_bottom">8dp</dimen>
+    
+    <!-- Track List Item -->
+    <dimen name="track_item_height">52dp</dimen>
+    <dimen name="track_item_art_size">38dp</dimen>
+    <dimen name="track_item_art_corners">8dp</dimen>
+    <dimen name="track_item_title_size">13sp</dimen>
+    <dimen name="track_item_sub_size">11sp</dimen>
+    
+    <!-- General Corners & Shapes -->
+    <dimen name="radius_pill">999dp</dimen>
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_dialog">20dp</dimen>
+    
+    <!-- Synced Lyrics -->
+    <dimen name="lyric_item_vertical_padding">10dp</dimen>
+    <dimen name="lyric_text_size_active">17sp</dimen>
+    <dimen name="lyric_text_size_inactive">13sp</dimen>
+    
+    <!-- Seekbar -->
+    <dimen name="seekbar_track_height">4dp</dimen>
+    <dimen name="seekbar_thumb_size">12dp</dimen>
+</resources>

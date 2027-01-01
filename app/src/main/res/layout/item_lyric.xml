@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:paddingTop="@dimen/lyric_item_vertical_padding"
+    android:paddingBottom="@dimen/lyric_item_vertical_padding"
+    android:background="@drawable/item_track_background">
+
+    <com.edisound.player.lyrics.KaraokeLyricTextView
+        android:id="@+id/txt_lyric_line"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/lyric_inactive"
+        android:textSize="@dimen/lyric_text_size_inactive"
+        android:lineSpacingMultiplier="1.2"
+        android:text="[Lyrics Line Sample]" />
+
+</LinearLayout>

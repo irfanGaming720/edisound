@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/container_skin_onboarding"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0C1410"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Full-bleed Hero Peeking Carousel (crossfades background edge-to-edge) -->
+    <com.edisound.player.ui.widget.SkinCarouselOnboardingView
+        android:id="@+id/view_onboarding_carousel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Minimal Header -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="20dp"
+        android:text="Choose your style"
+        android:textColor="#F4F4F1"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Confirm CTA -->
+    <Button
+        android:id="@+id/btn_onboarding_confirm"
+        android:layout_width="210dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_onboarding_cta"
+        android:text="Start"
+        android:textAllCaps="false"
+        android:textColor="#0B0E11"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+</FrameLayout>
